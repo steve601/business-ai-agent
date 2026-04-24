@@ -1,0 +1,11 @@
+crewai
+pydantic
+openai
+python-dotenv
+langchain_core
+langchain_groq
+fastapi
+uvicorn
+googlemaps
+google-search-results
+langchain_openai

@@ -1,0 +1,219 @@
+research_task:
+  description: >
+    Conduct detailed market research for "{topic}" in "{location}".
+    HARD REQUIREMENTS: 
+    - You MUST focus ONLY on "{topic}" (e.g., if topic is "laundry business", DO NOT generate SaaS or AI startup ideas) 
+    - You MUST tailor ALL insights to "{location}" 
+    - You MUST include REAL-WORLD context (local behavior, pricing, competitors) 
+    - You MUST use local currency 
+    FORBIDDEN: 
+    - Generic startup ideas 
+    - AI/SaaS/tech business models unless explicitly requested 
+    - Vague global statements
+    REQUIRED OUTPUT (STRICT JSON FORMAT):
+
+    {
+      "market_summary": "string",
+      "pricing_table": [
+        {
+          "service": "string",
+          "price_range": "string",
+          "currency": "string"
+        }
+      ],
+      "competitors": [
+        {
+          "name": "string",
+          "strengths": ["string"],
+          "weaknesses": ["string"],
+          "price_range": "string"
+        }
+      ],
+      "customer_personas": [
+        {
+          "segment": "string",
+          "needs": ["string"],
+          "pain_points": ["string"]
+        }
+      ],
+      "opportunities": ["string"]
+    }
+
+    IMPORTANT:
+    - Return ONLY valid JSON
+    - No explanations
+    - No markdown
+    - No extra text
+    - NO "Search web" or reasoning
+    - NO trailing commas
+
+  expected_output: >
+    A valid JSON object strictly following the provided schema. 
+    Do NOT return Python objects like PricingItem(...). 
+    Output MUST start with '{'
+    Output MUST end with '}'
+    Do NOT use single quotes. 
+    Do NOT include any text before or after the JSON.
+
+  agent: research_agent
+
+
+planning_task:
+  description: >
+    Create a business plan for "{topic}" in "{location}" using ONLY the research data.
+
+    STRICT RULES:
+    - You MUST reference research insights
+    - You MUST NOT introduce unrelated business types
+    - You MUST NOT generate generic SaaS or AI startup ideas
+
+    REQUIRED OUTPUT (STRICT JSON FORMAT):
+
+    {
+      "business_overview": "string",
+      "target_customers": ["string"],
+      "value_proposition": "string",
+      "revenue_model": ["string"],
+      "cost_structure": ["string"],
+      "pricing_strategy": "string",
+      "go_to_market_plan": ["string"]
+    }
+
+    IMPORTANT:
+    - Return ONLY valid JSON
+    - Do NOT include explanations or text
+    - Do NOT use Python-style (no =)
+    - Use double quotes for all keys and values
+
+  expected_output: >
+    JSON matching the BusinessPlan schema only.
+
+  agent: planning_agent
+  context: ["research_task"]
+
+
+branding_task:
+  description: >
+    Create a brand identity for a "{topic}" business in "{location}".
+
+    REQUIREMENTS:
+    - Brand MUST match the local culture of {location}
+    - Names should be relevant to the industry (NOT tech startup names)
+    - Tone must match target customers from research
+    - Ensure brand names are relevant to the business type.
+    - Avoid generic tech startup-style names.
+    - Ensure cultural relevance to the specified location.
+    - Align tone with target customers from research.
+
+    REQUIRED OUTPUT (STRICT JSON FORMAT):
+
+    {
+      "name_options": ["string"],
+      "slogan": "string",
+      "brand_personality": ["string"],
+      "tone_of_voice": "string",
+      "visual_identity": ["string"]
+    }
+
+    IMPORTANT:
+    - Return ONLY valid JSON
+    - Do NOT include explanations or extra text
+    - Do NOT use Python-style formatting
+    - Use double quotes for all keys and values
+
+  expected_output: >
+    A valid JSON object strictly following the provided schema. 
+    Do NOT return Python objects like NameOption(...). 
+    Do NOT use single quotes. 
+    Output MUST start with '{'
+    Output MUST end with '}'
+    Do NOT include any text before or after the JSON.
+
+  agent: branding_agent
+  context: ["research_task", "planning_task"]
+
+
+
+marketing_task:
+  description: >
+    Create a marketing strategy for a "{topic}" business in "{location}".
+
+    REQUIREMENTS:
+    - Use realistic local channels (e.g., Facebook, flyers, local ads)
+    - Campaigns must match customer behavior in {location}
+    - Messaging must reflect local culture and brand identity
+    - Use marketing channels appropriate for the business and location
+    - Avoid unrealistic or overly global strategies
+    - Ensure campaigns reflect real customer behavior
+    - Align messaging with the defined brand identity
+
+    REQUIRED OUTPUT (STRICT JSON FORMAT):
+
+    {
+      "channels": ["string"],
+      "campaign_ideas": ["string"],
+      "sample_ad_copy": ["string"],
+      "messaging_guidelines": ["string"]
+    }
+
+    IMPORTANT:
+    - Return ONLY valid JSON
+    - Do NOT include explanations or extra text
+    - Do NOT use Python-style formatting
+    - Use double quotes for all keys and values
+
+  expected_output: >
+    A valid JSON object strictly following the provided schema. 
+    Do NOT return Python objects like Channel(...).
+    Do NOT use single quotes. 
+    Do NOT include any text before or after the JSON.
+
+  agent: marketing_agent
+  context: ["research_task", "planning_task", "branding_task"]
+
+
+
+execution_task:
+  description: >
+    Create a practical execution plan for launching a "{topic}" business in "{location}".
+
+    REQUIREMENTS:
+    - Include startup costs in local currency
+    - Include real-world steps (permits, equipment, setup)
+    - Ensure steps are practical and beginner-friendly
+    - Ensure all steps are practical and executable
+    - Include realistic costs in local currency
+    - Avoid vague or non-actionable steps
+    - Ensure plan can be followed by a beginner
+
+    REQUIRED OUTPUT (STRICT JSON FORMAT):
+
+    {
+      "execution_roadmap": ["string"],
+      "resource_requirements": ["string"],
+      "budget": [
+        {
+          "item": "string",
+          "estimated_cost": 0,
+          "currency": "string"
+        }
+      ],
+      "staffing_plan": ["string"],
+      "timeline": ["string"],
+      "first_7_days_action_plan": ["string"]
+    }
+
+    IMPORTANT:
+    - Return ONLY valid JSON
+    - Do NOT include explanations or extra text
+    - Do NOT use Python-style formatting
+    - Use double quotes for all keys and values
+
+  expected_output: >
+    A valid JSON object strictly following the provided schema. 
+    Do NOT return Python objects like ExecutionStep(...). 
+    Do NOT use single quotes. 
+    Do NOT include any text before or after the JSON.
+
+  agent: execution_agent
+  context: ["research_task", "planning_task", "branding_task", "marketing_task"]
